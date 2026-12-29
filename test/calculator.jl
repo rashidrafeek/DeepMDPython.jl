@@ -12,8 +12,8 @@ using AtomsCalculators
         @test AtomsCalculators.length_unit(pot) == u"Å"
         @test AtomsCalculators.force_unit(pot) == u"eV/Å"
         @test result.virial isa SMatrix{3, 3}
-        @test result.energy ≈ DeepMD.energy_and_force(sys, pot).e
-        @test force_values(result.forces) ≈ force_values(DeepMD.energy_and_force(sys, pot).f)
+        @test result.energy ≈ DeepMDPython.energy_and_force(sys, pot).e
+        @test force_values(result.forces) ≈ force_values(DeepMDPython.energy_and_force(sys, pot).f)
         @test AtomsCalculators.potential_energy(sys, pot) ≈ result.energy
         @test force_values(AtomsCalculators.forces(sys, pot)) ≈ force_values(result.forces)
         @test AtomsCalculators.virial(sys, pot) ≈ result.virial
@@ -25,11 +25,11 @@ using AtomsCalculators
         @test force_values(f) ≈ force_values(result.forces)
         @test_throws DimensionMismatch AtomsCalculators.forces!(f[1:2], sys, pot)
         # Validate matrix orientation against the raw row-major tensor.
-        raw = DeepMD.predict_data(sys, pot)[2]
+        raw = DeepMDPython.predict_data(sys, pot)[2]
         @test ustrip.(u"eV", result.virial) ≈ pyconvert(Matrix{Float64}, raw.reshape((3, 3)))
         # A nonsymmetric sentinel catches row/column order mistakes that a
         # physical (symmetric) virial cannot expose. Also count backend calls.
-        scope = pydict(np=DeepMD.np)
+        scope = pydict(np=DeepMDPython.np)
         pyexec("""
 count = 0
 def evaluate(*args):
@@ -41,6 +41,6 @@ def evaluate(*args):
         sentinel = AtomsCalculators.energy_forces_virial(sys, pot)
         @test pyconvert(Int, scope["count"]) == 1
         @test ustrip.(sentinel.virial) == [0. 1. 2.; 3. 4. 5.; 6. 7. 8.]
-        @test ustrip.(u"eV", DeepMD.virial_stress(sys, pot)) ≈ [0., 4., 8., 7., 6., 3.]
+        @test ustrip.(u"eV", DeepMDPython.virial_stress(sys, pot)) ≈ [0., 4., 8., 7., 6., 3.]
     end
 end

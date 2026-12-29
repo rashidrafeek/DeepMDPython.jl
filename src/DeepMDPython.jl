@@ -1,4 +1,4 @@
-module DeepMD
+module DeepMDPython
 
 using PythonCall
 import AtomsCalculators

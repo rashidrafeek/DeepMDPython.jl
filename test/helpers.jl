@@ -5,7 +5,7 @@ using StaticArrays
 using Random
 
 function labeled_frames(n=1; virials=true, forces=true, nopbc=false)
-    np = DeepMD.np
+    np = DeepMDPython.np
     data = pydict(
         atom_names=pylist(["H", "O"]), atom_numbs=pylist([2, 1]),
         atom_types=np.array([0, 1, 0]), orig=np.zeros(3),

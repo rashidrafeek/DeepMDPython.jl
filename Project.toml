@@ -1,4 +1,4 @@
-name = "DeepMD"
+name = "DeepMDPython"
 uuid = "a956bb7e-989c-45fb-9196-43807e1c0522"
 authors = ["Rashid Rafeek <rashidrafeek@gmail.com> and contributors"]
 version = "0.1.3"

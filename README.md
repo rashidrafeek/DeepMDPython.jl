@@ -1,6 +1,6 @@
-# DeepMD
+# DeepMDPython
 
-[![Build Status](https://github.com/rashidrafeek/DeepMD.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/rashidrafeek/DeepMD.jl/actions/workflows/CI.yml?query=branch%3Amain)
+[![Build Status](https://github.com/rashidrafeek/DeepMDPython.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/rashidrafeek/DeepMDPython.jl/actions/workflows/CI.yml?query=branch%3Amain)
 
 A Julia interface to [DeePMD-kit](https://github.com/deepmodeling/deepmd-kit)
 using PythonCall.
@@ -9,8 +9,8 @@ using PythonCall.
 
 ```julia
 using Pkg
-Pkg.add(url="https://github.com/rashidrafeek/DeepMD.jl")
-using DeepMD
+Pkg.add(url="https://github.com/rashidrafeek/DeepMDPython.jl")
+using DeepMDPython
 ```
 
 Requires Julia 1.10+. Python and CPU dependencies install automatically on first
@@ -24,7 +24,7 @@ Add the packages required for this example with
 `Pkg.add(["AtomsBase", "AtomsCalculators", "Unitful"])`.
 
 ```julia
-using DeepMD, AtomsBase, AtomsCalculators, Unitful
+using DeepMDPython, AtomsBase, AtomsCalculators, Unitful
 
 atoms = [Atom(:O, [0., 0., 0.]u"Å"),
          Atom(:H, [0.96, 0., 0.]u"Å"),
@@ -52,7 +52,7 @@ single_frame[:energy]     # eV
 haskey(single_frame, :virial) # virial and force labels may be absent
 
 using Random
-parts = DeepMD.split_trainvalidtest_data(frames; rng=MersenneTwister(42))
+parts = DeepMDPython.split_trainvalidtest_data(frames; rng=MersenneTwister(42))
 parts.ls_training.to_deepmd_npy("training")
 ```
 
@@ -63,6 +63,6 @@ QE SCF readers return energy, forces, and optional virial, rotating geometry
 and labels together:
 
 ```julia
-labels = DeepMD.getlabeledsystemdp_qescf("scf.out"; inname="scf.in")
-labels = DeepMD.getdplabeledsystem_qescf("scf.out", system)
+labels = DeepMDPython.getlabeledsystemdp_qescf("scf.out"; inname="scf.in")
+labels = DeepMDPython.getdplabeledsystem_qescf("scf.out", system)
 ```
