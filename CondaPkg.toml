@@ -7,7 +7,8 @@ python = ">=3.11,<3.13"
 [pip.deps]
 ase = ">=3.22,<4"
 dpdata = ">=0.2.24,<2"
-numpy = ">=1.26,<3"
+# NumPy 2.6 turned np.issubdtype into a builtin function, which breaks TensorFlow 2.21's tf_export.
+numpy = ">=1.26,<2.6"
 
 [pip.deps.deepmd-kit]
 version = ">=3.1,<3.2"
